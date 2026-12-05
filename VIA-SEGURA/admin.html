@@ -1,1 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIA SEGURA | Área Administrativa</title>
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <header id="topo">
+        <div class="container cabecalho-flex">
+            <div class="marca">
+                <img src="img/logo.png" alt="Logótipo da Escola de Condução Via Segura" class="logo-img">
+                <div>
+                    <h1>VIA SEGURA</h1>
+                    <p class="subtitulo">Painel de Gestão Demonstrativa — Estudantes, Finanças e Exames</p>
+                </div>
+            </div>
+            <nav aria-label="Menu principal">
+                <ul class="menu">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="servicos.html">Serviços</a></li>
+                    <li><a href="contacto.html">Inscrição & Contactos</a></li>
+                    <li><a href="admin.html" class="ativo">Administração</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="secao">
+            <h2>Indicadores Gerais da Escola</h2>
+            <div class="grid-kpis">
+                <div class="cartao kpi">
+                    <span class="kpi-titulo">Estudantes Registados</span>
+                    <strong id="kpi-total" class="kpi-valor">0</strong>
+                </div>
+                <div class="cartao kpi">
+                    <span class="kpi-titulo">Situação Regular</span>
+                    <strong id="kpi-regulares" class="kpi-valor texto-verde">0</strong>
+                </div>
+                <div class="cartao kpi">
+                    <span class="kpi-titulo">Com Dívida</span>
+                    <strong id="kpi-dividas" class="kpi-valor texto-vermelho">0</strong>
+                </div>
+                <div class="cartao kpi">
+                    <span class="kpi-titulo">Dívida Total (MT)</span>
+                    <strong id="kpi-valor-divida" class="kpi-valor">0 MT</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao grid-duas-colunas">
+            <div class="cartao">
+                <h2>Registar Novo Estudante</h2>
+                <form id="form-novo-estudante" class="formulario">
+                    <div class="campo">
+                        <label for="adm-nome">Nome do Estudante:</label>
+                        <input type="text" id="adm-nome" placeholder="Ex.: Maria Nhantumbo" required>
+                    </div>
+                    <div class="grid-duas-colunas">
+                        <div class="campo">
+                            <label for="adm-telefone">Telefone (9 dígitos):</label>
+                            <input type="tel" id="adm-telefone" maxlength="9" placeholder="840000000" required>
+                        </div>
+                        <div class="campo">
+                            <label for="adm-curso">Curso:</label>
+                            <select id="adm-curso">
+                                <option value="Categoria A">Categoria A</option>
+                                <option value="Categoria B" selected>Categoria B</option>
+                                <option value="Categoria C">Categoria C</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid-duas-colunas">
+                        <div class="campo">
+                            <label for="adm-mensalidade">Mensalidade (MT):</label>
+                            <input type="number" id="adm-mensalidade" value="3000" min="500" step="100" required>
+                        </div>
+                        <div class="campo">
+                            <label for="adm-pago">Valor Pago (MT):</label>
+                            <input type="number" id="adm-pago" value="3000" min="0" step="100" required>
+                        </div>
+                    </div>
+                    <div class="campo">
+                        <label for="adm-aulas">Aulas Práticas Concluídas (mín. 20 para exame):</label>
+                        <input type="number" id="adm-aulas" value="0" min="0" max="40" required>
+                    </div>
+                    <button type="submit" class="btn">Adicionar Estudante</button>
+                </form>
+            </div>
+
+            <div class="cartao">
+                <h2>Controlo de Pagamentos e Aulas Práticas</h2>
+                <div class="campo">
+                    <label for="select-estudante">Selecionar Estudante:</label>
+                    <select id="select-estudante"></select>
+                </div>
+                <div class="campo" style="margin-top: 12px;">
+                    <label for="valor-pagamento">Valor a Pagar (MT):</label>
+                    <input type="number" id="valor-pagamento" min="100" step="100" placeholder="Ex.: 1000">
+                </div>
+                <div class="hero-acoes" style="margin-top: 14px;">
+                    <button type="button" id="btn-registar-pagamento" class="btn">Registar Pagamento</button>
+                    <button type="button" id="btn-registar-aula" class="btn btn-destaque">+1 Aula Prática</button>
+                    <button type="button" id="btn-resetar-dados" class="btn btn-secundario">Repor Dados Iniciais</button>
+                </div>
+                <div id="admin-feedback" class="caixa-feedback" style="margin-top: 16px;"></div>
+            </div>
+        </section>
+
+        <section class="secao cartao">
+            <div class="cabecalho-flex" style="margin-bottom: 14px;">
+                <h2>Lista de Estudantes, Dívidas e Aptidão para Exame</h2>
+                <input type="search" id="pesquisa-estudante" placeholder="Pesquisar por nome ou curso..." style="max-width: 280px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px;">
+            </div>
+            <div class="tabela-responsiva">
+                <table class="tabela">
+                    <thead>
+                        <tr>
+                            <th>Estudante</th>
+                            <th>Telefone</th>
+                            <th>Curso</th>
+                            <th>Mensalidade</th>
+                            <th>Pago</th>
+                            <th>Dívida</th>
+                            <th>Situação</th>
+                            <th>Aulas</th>
+                            <th>Exame</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-estudantes"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer id="rodape">
+        <div class="container rodape-conteudo">
+            <p><strong>VIA SEGURA</strong> — Área Administrativa Demonstrativa | Beira, Moçambique</p>
+            <p>2026 Via Segura. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
 
