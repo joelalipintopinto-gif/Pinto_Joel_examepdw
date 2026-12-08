@@ -1,7 +1,11 @@
 document.addEventListener("DOMContentLoaded", function () {
     const STORAGE_KEY = "via_segura_estudantes_v1";
+    const TELEFONE_REGEX = /^(82|83|84|85|86|87|88)[0-9]{7}$/;
 
-    // 1. Simulador de Inscrição e Prestações (servicos.html)
+    function telefoneValidoOperadora(numero) {
+        return TELEFONE_REGEX.test(numero);
+    }
+
     const selectCurso = document.getElementById("sim-curso");
     const selectPrestacoes = document.getElementById("sim-prestacoes");
     const inputExtras = document.getElementById("sim-extras");
@@ -33,14 +37,58 @@ document.addEventListener("DOMContentLoaded", function () {
         inputExtras.addEventListener("input", calcularOrcamento);
     }
 
-    // 2. Auto-Inscrição do Estudante (contacto.html)
+    const btnAlternarHorario = document.getElementById("btn-alternar-horario");
+    const blocoHorario = document.getElementById("bloco-horario");
+
+    if (btnAlternarHorario && blocoHorario) {
+        btnAlternarHorario.addEventListener("click", function () {
+            const estaOculto = blocoHorario.style.display === "none";
+            blocoHorario.style.display = estaOculto ? "block" : "none";
+            btnAlternarHorario.textContent = estaOculto
+                ? "Ocultar Horário de Atendimento"
+                : "Mostrar Horário de Atendimento";
+        });
+    }
+
     const formContacto = document.getElementById("form-contacto");
     const msgFormulario = document.getElementById("mensagem-formulario");
+    const campoTelefone = document.getElementById("telefone");
+
+    if (campoTelefone) {
+        campoTelefone.addEventListener("input", function () {
+            let digitos = campoTelefone.value.replace(/\D/g, "").slice(0, 9);
+            if (digitos.length === 1 && digitos !== "8") {
+                digitos = "";
+            } else if (digitos.length >= 2) {
+                const prefixo = digitos.slice(0, 2);
+                if (!["82", "83", "84", "85", "86", "87", "88"].includes(prefixo)) {
+                    digitos = digitos.slice(0, 1);
+                }
+            }
+            campoTelefone.value = digitos;
+        });
+    }
+
+    const paramsUrl = new URLSearchParams(window.location.search);
+    if (msgFormulario && paramsUrl.get("nome")) {
+        const telParam = (paramsUrl.get("telefone") || "").trim();
+        if (telParam && !telefoneValidoOperadora(telParam)) {
+            msgFormulario.className = "caixa-feedback erro";
+            msgFormulario.textContent =
+                "Número inválido: apenas são aceites números com 9 dígitos iniciados por 82, 83, 84, 85, 86, 87 ou 88.";
+        } else {
+            msgFormulario.className = "caixa-feedback sucesso";
+            msgFormulario.textContent =
+                "Auto-inscrição concluída com sucesso para " +
+                paramsUrl.get("nome") +
+                " (" +
+                (paramsUrl.get("curso") || "Curso selecionado") +
+                "). O registo já está disponível na Área Administrativa!";
+        }
+    }
 
     if (formContacto && msgFormulario) {
         formContacto.addEventListener("submit", function (evento) {
-            evento.preventDefault();
-
             const nome = document.getElementById("nome").value.trim();
             const idade = Number(document.getElementById("idade").value);
             const bi = document.getElementById("bi").value.trim();
@@ -60,7 +108,9 @@ document.addEventListener("DOMContentLoaded", function () {
             if (isNaN(idade) || idade < 18) erros.push("idade mínima obrigatória de 18 anos");
             if (bi.length < 6) erros.push("número de BI válido");
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) erros.push("email válido");
-            if (!/^[0-9]{9}$/.test(telefone)) erros.push("telefone com 9 dígitos numéricos");
+            if (!telefoneValidoOperadora(telefone)) {
+                erros.push("telefone de 9 dígitos iniciado obrigatoriamente por 82, 83, 84, 85, 86, 87 ou 88");
+            }
             if (!curso) erros.push("selecione o curso/categoria");
             if (!dataInicio) erros.push("indique a data pretendida de início");
             if (!reqBi || !reqMedico || !reqCriminal || !reqFotos) {
@@ -68,13 +118,15 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             if (erros.length > 0) {
+                evento.preventDefault();
                 msgFormulario.className = "caixa-feedback erro";
                 msgFormulario.textContent = "Não foi possível concluir a inscrição: " + erros.join("; ") + ".";
                 return;
             }
 
             const listaAtual = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-            listaAtual.push({
+            const listaFiltrada = listaAtual.filter((item) => telefoneValidoOperadora(String(item.telefone || "")));
+            listaFiltrada.push({
                 id: Date.now(),
                 nome: nome,
                 telefone: telefone,
@@ -83,13 +135,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 pago: Math.min(3000, Math.max(0, pagamentoInicial)),
                 aulas: 0
             });
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(listaAtual));
-
-            msgFormulario.className = "caixa-feedback sucesso";
-            msgFormulario.textContent =
-                "Auto-inscrição concluída com sucesso para " + nome + " (" + curso + "). O seu registo já está ativo na área administrativa!";
-            formContacto.reset();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(listaFiltrada));
         });
     }
 });
-
