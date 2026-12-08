@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIA SEGURA | Auto-Inscrição e Contactos</title>
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <header id="topo">
+        <div class="container cabecalho-flex">
+            <div class="marca">
+                <img src="img/aula-pratica.jpg" alt="Viatura da Escola de Condução Via Segura em aula prática" class="logo-img">
+                <div>
+                    <h1>VIA SEGURA</h1>
+                    <p class="subtitulo">Escola de Condução — Aprender a conduzir com segurança</p>
+                </div>
+            </div>
+            <nav aria-label="Menu principal">
+                <ul class="menu">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="servicos.html">Serviços</a></li>
+                    <li><a href="contacto.html" class="ativo">Inscrição &amp; Contactos</a></li>
+                    <li><a href="admin.html">Administração</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="secao grid-duas-colunas">
+            <div class="cartao">
+                <h2>Auto-Inscrição do Estudante</h2>
+                <p>Preencha os seus dados e confirme os requisitos obrigatórios para efetivar a sua matrícula como estudante da <strong>VIA SEGURA</strong>:</p>
+
+                <form id="form-contacto" class="formulario" action="contacto.html" method="get" novalidate>
+                    <div class="campo">
+                        <label for="nome">Nome Completo:</label>
+                        <input type="text" id="nome" name="nome" placeholder="Ex.: Carlos Manuel Sitoe" required>
+                    </div>
+
+                    <div class="grid-duas-colunas">
+                        <div class="campo">
+                            <label for="idade">Idade (mínimo 18 anos):</label>
+                            <input type="number" id="idade" name="idade" min="16" max="85" placeholder="Ex.: 21" required>
+                        </div>
+                        <div class="campo">
+                            <label for="bi">Número do BI:</label>
+                            <input type="text" id="bi" name="bi" placeholder="Ex.: 070104589214B" required>
+                        </div>
+                    </div>
+
+                    <div class="grid-duas-colunas">
+                        <div class="campo">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" placeholder="exemplo@email.com" required>
+                        </div>
+                        <div class="campo">
+                            <label for="telefone">Telefone:</label>
+                            <input type="tel" id="telefone" name="telefone" placeholder="841234567" maxlength="9" pattern="^(82|83|84|85|86|87|88)[0-9]{7}$" required>
+                        </div>
+                    </div>
+
+                    <div class="grid-duas-colunas">
+                        <div class="campo">
+                            <label for="curso">Serviço / Categoria Pretendida:</label>
+                            <select id="curso" name="curso" required>
+                                <option value="">-- Selecione o curso --</option>
+                                <option value="Categoria A">Categoria A — Motociclos (8.500 MT)</option>
+                                <option value="Categoria B">Categoria B — Ligeiros (15.000 MT)</option>
+                                <option value="Categoria C1">Categoria C1 — Pesados Ligeiros (18.500 MT)</option>
+                                <option value="Categoria C">Categoria C — Pesados (22.000 MT)</option>
+                                <option value="Categoria D">Categoria D — Passageiros (25.000 MT)</option>
+                                <option value="Averbamento">Averbamento de Categoria (10.000 MT)</option>
+                                <option value="Reciclagem">Reciclagem Prática (6.000 MT)</option>
+                                <option value="Intensivo Código">Pacote Intensivo de Código (3.500 MT)</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="data-inicio">Data Pretendida de Início:</label>
+                            <input type="date" id="data-inicio" name="data-inicio" required>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <span>Turno Preferencial:</span>
+                        <div class="grupo-radio">
+                            <label for="turno-manha"><input type="radio" id="turno-manha" name="turno" value="Manhã" checked> Manhã (07h30–12h00)</label>
+                            <label for="turno-tarde"><input type="radio" id="turno-tarde" name="turno" value="Tarde"> Tarde (13h30–17h30)</label>
+                            <label for="turno-pos"><input type="radio" id="turno-pos" name="turno" value="Pós-Laboral"> Pós-Laboral (18h00–20h30)</label>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <span>Confirmação dos Requisitos Obrigatórios:</span>
+                        <div class="grupo-checkbox">
+                            <label for="req-bi"><input type="checkbox" id="req-bi" name="req-bi"> Possuo cópia autenticada do Bilhete de Identidade (BI)</label>
+                            <label for="req-medico"><input type="checkbox" id="req-medico" name="req-medico"> Possuo Atestado Médico e Exame Psicotécnico</label>
+                            <label for="req-criminal"><input type="checkbox" id="req-criminal" name="req-criminal"> Possuo Registo Criminal atualizado</label>
+                            <label for="req-fotos"><input type="checkbox" id="req-fotos" name="req-fotos"> Entrego 4 fotografias tipo passe recentes</label>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="pagamento-inicial">Pagamento Inicial da Mensalidade (0 a 3.000 MT):</label>
+                        <input type="number" id="pagamento-inicial" name="pagamento-inicial" min="0" max="3000" step="100" value="3000" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="mensagem">Observações Adicionais:</label>
+                        <textarea id="mensagem" name="mensagem" rows="3" placeholder="Indique dúvidas ou disponibilidade específica..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-destaque">Concluir Auto-Inscrição</button>
+                </form>
+
+                <div id="mensagem-formulario" class="caixa-feedback" aria-live="polite" style="margin-top: 16px;"></div>
+            </div>
+
+            <div class="cartao">
+                <h2>Contactos e Localização</h2>
+                <ul class="lista-estilizada">
+                    <li><strong>Endereço:</strong> Av. Eduardo Mondlane, Ponta-Gêa, Cidade da Beira</li>
+                    <li><strong>Telefone Principal:</strong> +258 867576667</li>
+                    <li><strong>Linha Alternativa:</strong> +258 858769329</li>
+                    <li><strong>Email:</strong> secretaria@viasegura.co.mz</li>
+                </ul>
+
+                <div style="margin-top: 18px;">
+                    <button type="button" id="btn-alternar-horario" class="btn">Ocultar Horário de Atendimento</button>
+                </div>
+
+                <div id="bloco-horario" style="margin-top: 14px;">
+                    <h3>Horário de Atendimento</h3>
+                    <ul class="lista-estilizada">
+                        <li><strong>Segunda a Sexta:</strong> 07h30 às 20h30</li>
+                        <li><strong>Sábado:</strong> 08h00 às 13h00</li>
+                        <li><strong>Domingo e Feriados:</strong> Encerrado</li>
+                    </ul>
+                </div>
+
+                <img src="img/instrutor.jpg" alt="Sala de aula teórica com painel de sinais de trânsito e estudantes" class="card-img" style="margin-top: 18px;">
+            </div>
+        </section>
+    </main>
+
+    <footer id="rodape">
+        <div class="container rodape-conteudo">
+            <p><strong>VIA SEGURA</strong> — Escola de Condução | Beira, Moçambique</p>
+            <p>&copy; 2026 Via Segura. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
