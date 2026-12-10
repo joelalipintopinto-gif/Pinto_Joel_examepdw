@@ -1,0 +1,133 @@
+🚗 VIA SEGURA — Sistema de Gestão de Escola de Condução
+Projecto académico de Programação de Design Web
+Website demonstrativo de uma escola de condução, desenvolvido com HTML5, CSS3 e JavaScript.
+📌 Sobre o projecto
+O VIA SEGURA é um website criado para apresentar uma escola de condução de forma moderna, organizada e acessível. Reúne páginas públicas com informações institucionais, serviços e contactos, bem como uma área administrativa demonstrativa.
+O projecto foi desenvolvido com HTML5, CSS3 e JavaScript, sem base de dados e sem frameworks. Os dados utilizados nas demonstrações são guardados no próprio navegador através de localStorage e sessionStorage.
+🎯 Objectivos
+Apresentar a escola de condução e os seus serviços.
+Disponibilizar informações institucionais e contactos.
+Permitir a simulação de inscrição de candidatos.
+Demonstrar funcionalidades de gestão de estudantes, pagamentos, dívidas e aulas práticas.
+Aplicar conhecimentos de HTML, CSS, JavaScript e organização de projectos web.
+🧰 Tecnologias utilizadas
+Tecnologia
+Finalidade
+HTML5
+Estrutura e conteúdo das páginas.
+CSS3
+Estilização, layout e adaptação a diferentes ecrãs.
+JavaScript
+Validação de formulários, eventos e funcionalidades interactivas.
+localStorage
+Guardar dados demonstrativos no navegador.
+sessionStorage
+Manter a sessão demonstrativa da área administrativa.
+GitHub
+Hospedar o código-fonte e controlar versões.
+🗂️ Estrutura de pastas
+VIA-SEGURA/
+│
+├── index.html
+├── sobre.html
+├── servicos.html
+├── contacto.html
+├── admin.html
+├── README.md
+│
+├── css/
+│   └── estilo.css
+│
+├── js/
+│   ├── script.js
+│   └── admin.js
+│
+├── img/
+│   └── imagens-do-website
+│
+└── documentos/
+    ├── Ficha_Estudo_HTML_CSS_JS.pdf
+    └── Exame_normal_022026.pdf
+Nota: confirma que a pasta img/ contém as imagens referenciadas no HTML e que os nomes e caminhos coincidem exactamente. Os PDFs podem ser guardados na pasta documentos/ para organização; não são necessários para o funcionamento do website.
+🌐 Páginas do website
+Ficheiro
+Descrição
+index.html
+Página inicial e ponto de entrada do website.
+sobre.html
+Apresentação da escola.
+servicos.html
+Informação sobre os serviços disponibilizados.
+contacto.html
+Contactos e formulário demonstrativo de inscrição.
+admin.html
+Área administrativa para demonstração de operações de gestão.
+⚙️ Funcionalidades
+Área pública
+Navegação entre as páginas.
+Simulador e interacções da interface.
+Formulário de inscrição/contacto.
+Validação de campos obrigatórios, e-mail, telefone e idade.
+Área administrativa demonstrativa
+Consulta e pesquisa de estudantes.
+Registo de estudantes.
+Registo de pagamentos.
+Actualização do número de aulas práticas.
+Cálculo de valores em dívida.
+Verificação demonstrativa das condições de acesso ao exame, segundo as regras implementadas no código.
+▶️ Como executar
+O website é estático e não precisa de servidor de base de dados.
+Descarrega ou clona o repositório.
+Extrai os ficheiros, se estiverem num ZIP.
+Abre a pasta do projecto no Visual Studio Code.
+Confirma que as pastas css, js e img estão no local correcto.
+Abre index.html directamente no navegador.
+Recomendado: utilizar a extensão Live Server no Visual Studio Code para executar o website num servidor local de desenvolvimento.
+💾 Armazenamento dos dados
+Este projecto não utiliza MySQL, PHP nem uma base de dados online.
+localStorage guarda dados no navegador para a mesma origem e pode mantê-los depois de fechar o navegador.
+sessionStorage guarda dados associados à sessão do separador/janela.
+Os dados não são sincronizados entre computadores ou utilizadores.
+Limpar os dados do navegador pode apagar os registos demonstrativos.
+🔐 Limitações e segurança
+A área administrativa é apenas uma demonstração académica. Uma palavra-passe guardada no JavaScript e dados armazenados no navegador não oferecem autenticação nem segurança adequadas para utilização real. Não introduzas dados pessoais reais ou credenciais verdadeiras.
+Para transformar o projecto num sistema real, seria necessário desenvolver um backend, implementar autenticação segura, controlo de permissões e uma base de dados protegida. A validação no navegador não substitui a validação no servidor.
+📱 Responsividade
+O CSS inclui regras para adaptar o layout a diferentes tamanhos de ecrã. Recomenda-se testar o website em computador e telemóvel, verificando menus, formulários, tabelas e imagens.
+🧪 Lista de verificação antes da entrega
+[ ]
+Todas as páginas abrem sem erros.
+[ ]
+Os links do menu funcionam correctamente.
+[ ]
+As imagens aparecem e têm caminhos válidos.
+[ ]
+Os ficheiros CSS e JavaScript são carregados.
+[ ]
+Os formulários apresentam as validações esperadas.
+[ ]
+As operações demonstrativas da área administrativa funcionam.
+[ ]
+O website é legível em ecrãs pequenos.
+[ ]
+O repositório GitHub contém todos os ficheiros necessários.
+[ ]
+O index.html está na raiz do repositório.
+🚀 Publicar no GitHub Pages
+Cria ou abre o repositório no GitHub.
+Envia todos os ficheiros e pastas, mantendo a estrutura do projecto.
+Confirma que index.html está na raiz do repositório.
+Abre Settings → Pages.
+Em Build and deployment, escolhe a publicação a partir de uma branch.
+Selecciona a branch principal (por exemplo, main) e a pasta / (root).
+Guarda e aguarda a publicação.
+Utiliza o endereço disponibilizado pelo GitHub Pages para abrir o website.
+O GitHub Pages suporta páginas estáticas. As funcionalidades que usam localStorage e sessionStorage continuam a funcionar no navegador, mas não criam dados partilhados num servidor.
+👨‍🎓 Informação académica
+Projecto: VIA SEGURA — Sistema de Gestão de Escola de Condução
+Autor: Joel Ali Viano Pinto
+Unidade curricular: Programação de Design Web
+Tecnologias: HTML5, CSS3 e JavaScript
+📄 Licença e utilização
+Projecto desenvolvido para fins académicos e de aprendizagem. A utilização de imagens, textos ou outros recursos de terceiros deve respeitar os respectivos direitos de autor.
+VIA SEGURA — Aprender a conduzir com responsabilidade e segurança.
